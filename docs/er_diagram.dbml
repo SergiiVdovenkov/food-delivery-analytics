@@ -1,0 +1,121 @@
+// Final project «YizhaPoruch» — ER diagram (BigQuery: n8nintegration-490416.yizha_poruch)
+// Source for docs/er_diagram.png — paste into dbdiagram.io to redraw.
+// All relations are one-to-many (1 : n).
+// weather_daily is joined by TWO fields (city + date) — shown as a sticky note below.
+
+Table orders {
+  order_id varchar [pk, note: '1 row = 1 order']
+  customer_id varchar [ref: > customers.customer_id]
+  restaurant_id varchar [ref: > restaurants.restaurant_id]
+  courier_id varchar [ref: > couriers.courier_id, note: 'NULL for cancelled orders']
+  order_datetime timestamp
+  platform varchar
+  payment_method varchar
+  items_count int
+  subtotal_uah float
+  discount_uah float
+  delivery_fee_uah float
+  total_uah float
+  tip_uah int
+  promo_code varchar
+  distance_km float
+  status varchar
+  cancel_reason varchar
+  prep_time_min float
+  promised_time_min float
+  delivery_time_min float
+  customer_rating float
+  Note: 'No city column: city comes from restaurants. Weather join: restaurants.city + DATE(order_datetime) = weather_daily.(city, date)'
+}
+
+Table customers {
+  customer_id varchar [pk]
+  signup_date date
+  city varchar [ref: > cities.city, note: 'raw: 18 spellings, after cleaning 5 cities']
+  age float
+  gender varchar
+  acquisition_channel varchar
+  device_os varchar
+  loyalty_member int
+}
+
+Table restaurants {
+  restaurant_id varchar [pk]
+  restaurant_name varchar
+  city varchar [ref: > cities.city]
+  cuisine varchar
+  price_level int
+  avg_prep_time_min float
+  commission_rate float
+  partner_since date
+}
+
+Table couriers {
+  courier_id varchar [pk]
+  city varchar [ref: > cities.city]
+  vehicle_type varchar
+  employment_type varchar
+  hire_date date
+  courier_age int
+}
+
+Table cities {
+  city varchar [pk]
+  region varchar
+  latitude float
+  longitude float
+  population_k int
+  launch_date date
+}
+
+Table weather_daily {
+  date date
+  city varchar [ref: > cities.city]
+  condition varchar
+  temp_c float
+  precipitation_mm float
+  indexes {
+    (city, date) [pk, note: 'composite key: 1 row = 1 city-day']
+  }
+}
+
+Table marketing_spend {
+  month date
+  city varchar [ref: > cities.city]
+  channel varchar [note: 'matches customers.acquisition_channel (no organic)']
+  spend_uah float
+  indexes {
+    (month, city, channel) [pk]
+  }
+}
+
+Table ab_test_sessions {
+  session_id varchar [pk]
+  customer_id varchar [ref: > customers.customer_id]
+  session_datetime timestamp
+  test_group varchar
+  device_os varchar
+  city varchar [ref: > cities.city]
+  checkout_time_sec float
+  converted int
+  order_value_uah float
+}
+
+Table new_orders {
+  order_id varchar [pk, note: 'January 2026, for the forecast (block 5)']
+  customer_id varchar [ref: > customers.customer_id]
+  restaurant_id varchar [ref: > restaurants.restaurant_id]
+  courier_id varchar [ref: > couriers.courier_id]
+  order_datetime timestamp
+  platform varchar
+  items_count int
+  distance_km float
+  promised_time_min float
+}
+
+Note weather_join {
+'''weather_daily <-> orders: TWO fields
+restaurants.city = weather_daily.city
+AND DATE(orders.order_datetime) = weather_daily.date
+(orders have no city column, the city comes from the restaurant)'''
+}
