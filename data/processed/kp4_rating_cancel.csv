@@ -1,0 +1,5 @@
+segment,metric,orders,value
+1. delivered on time,avg rating,37470,4.51
+2. delivered late,avg rating,15205,3.35
+3. weather = snow,"cancel rate, %",4760,6.5
+4. weather = clear,"cancel rate, %",26155,4.0

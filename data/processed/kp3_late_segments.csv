@@ -1,0 +1,8 @@
+segment,orders,late_pct
+1. all delivered,52675,28.9
+2. bike + snow,1748,71.7
+3. scooter + snow,1716,30.5
+"4. peak hours 12-13, 18-20",25568,38.7
+5. other hours,27107,19.6
+6. courier < 60 days,5367,45.7
+7. courier > 180 days,35891,25.3

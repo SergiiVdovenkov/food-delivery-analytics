@@ -1,0 +1,6 @@
+channel,customers,orders_per_customer,gmv_per_customer_uah,revenue_per_customer_uah,spend_uah,cac_uah,revenue_to_cac
+referral,733,12.41,7427.1,1552.0,73300,100.0,15.52
+google_ads,1306,7.69,4619.7,975.5,526250,402.9,2.42
+instagram,1271,5.25,3164.6,649.5,464930,365.8,1.78
+tiktok,810,3.1,1841.3,365.0,335150,413.8,0.88
+organic,1781,8.61,5123.1,1093.6,,,
